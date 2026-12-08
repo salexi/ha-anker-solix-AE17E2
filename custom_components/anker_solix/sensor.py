@@ -2805,6 +2805,85 @@ DEVICE_SENSORS = [
 
 SITE_SENSORS = [
     AnkerSolixSensorDescription(
+        # live value from V2 scene info, available for Solarbank Max AC sites
+        key="v2_home_load_power",
+        translation_key="v2_home_load_power",
+        json_key="home_load_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        value_fn=lambda d, jk, _: (
+            (str(val) if str(val := (d.get("v2_scene") or {}).get(jk, "")).lstrip("-").replace(".", "", 1).isdigit() else None)
+        ),
+        exclude_fn=lambda s, d: not d.get("v2_scene"),
+    ),
+    AnkerSolixSensorDescription(
+        # live value from V2 scene info, available for Solarbank Max AC sites
+        key="v2_third_party_pv_power",
+        translation_key="v2_third_party_pv_power",
+        json_key="third_party_pv_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        value_fn=lambda d, jk, _: (
+            (str(val) if str(val := (d.get("v2_scene") or {}).get(jk, "")).lstrip("-").replace(".", "", 1).isdigit() else None)
+        ),
+        exclude_fn=lambda s, d: not d.get("v2_scene"),
+    ),
+    AnkerSolixSensorDescription(
+        # live value from V2 scene info, available for Solarbank Max AC sites
+        key="v2_grid_to_home_power",
+        translation_key="v2_grid_to_home_power",
+        json_key="grid_to_home_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        value_fn=lambda d, jk, _: (
+            (str(val) if str(val := (d.get("v2_scene") or {}).get(jk, "")).lstrip("-").replace(".", "", 1).isdigit() else None)
+        ),
+        exclude_fn=lambda s, d: not d.get("v2_scene"),
+    ),
+    AnkerSolixSensorDescription(
+        # live value from V2 scene info, available for Solarbank Max AC sites
+        key="v2_pv_to_grid_power",
+        translation_key="v2_pv_to_grid_power",
+        json_key="photovoltaic_to_grid_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        value_fn=lambda d, jk, _: (
+            (str(val) if str(val := (d.get("v2_scene") or {}).get(jk, "")).lstrip("-").replace(".", "", 1).isdigit() else None)
+        ),
+        exclude_fn=lambda s, d: not d.get("v2_scene"),
+    ),
+    AnkerSolixSensorDescription(
+        # live value from V2 scene info, available for Solarbank Max AC sites
+        key="v2_grid_to_battery_power",
+        translation_key="v2_grid_to_battery_power",
+        json_key="grid_to_battery_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER,
+        state_class=SensorStateClass.MEASUREMENT,
+        suggested_display_precision=0,
+        value_fn=lambda d, jk, _: (
+            (str(val) if str(val := (d.get("v2_scene") or {}).get(jk, "")).lstrip("-").replace(".", "", 1).isdigit() else None)
+        ),
+        exclude_fn=lambda s, d: not d.get("v2_scene"),
+    ),
+    AnkerSolixSensorDescription(
+        # live value from V2 scene info, available for Solarbank Max AC sites
+        key="v2_ems_mode",
+        translation_key="v2_ems_mode",
+        json_key="ems_mode",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda d, jk, _: (d.get("v2_scene") or {}).get(jk),
+        exclude_fn=lambda s, d: not d.get("v2_scene"),
+    ),
+    AnkerSolixSensorDescription(
         key="solarbank_list",
         translation_key="solarbank_list",
         json_key="solarbank_list",

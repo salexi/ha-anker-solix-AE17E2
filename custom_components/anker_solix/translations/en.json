@@ -1359,6 +1359,24 @@
             "home_load_power": {
                 "name": "Home demand"
             },
+            "v2_home_load_power": {
+                "name": "Home demand (V2 scene)"
+            },
+            "v2_third_party_pv_power": {
+                "name": "Third party PV power (V2 scene)"
+            },
+            "v2_grid_to_home_power": {
+                "name": "Grid to home power (V2 scene)"
+            },
+            "v2_pv_to_grid_power": {
+                "name": "PV to grid power (V2 scene)"
+            },
+            "v2_grid_to_battery_power": {
+                "name": "Grid to battery power (V2 scene)"
+            },
+            "v2_ems_mode": {
+                "name": "EMS mode (V2 scene)"
+            },
             "home_demand_circuit_x": {
                 "name": "Circuit {id}",
                 "state_attributes": {
