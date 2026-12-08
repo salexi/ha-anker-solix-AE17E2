@@ -25,6 +25,7 @@ MODELS = {
     "A17C3",  # Solarbank 2 E1600 Plus
     "A17C5",  # Solarbank 3 E2700 Pro
     "AE100",  # Power Dock Solarbank
+    "A17E2",  # Solarbank Max AC, read-only sensors, no commands mapped yet
     "A17E1",  # SOLIX E10 Controller, Home Backup system
     "AX170",  # Power Dock Home Backup System
 }

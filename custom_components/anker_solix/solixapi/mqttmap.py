@@ -5247,6 +5247,79 @@ _PP_JSON = {
 
 
 # Following is the consolidated mapping for all device types and messages
+# Solarbank Max AC (A17E2) messages, decoded from MQTT captures. Read-only sensor mapping, no commands yet.
+# Fields not listed are not yet understood (e.g. energy counters b0-b4, flags cc, versions a7-a9)
+_A17E2_0405 = {
+    # Solarbank Max AC param info
+    TOPIC: "param_info",
+    "a2": {NAME: "device_sn"},
+    "a3": {NAME: "battery_soc"},
+    "a4": {NAME: "battery_status"},  # 0: Standby, 1: Discharging, charging not captured yet
+    "a5": {NAME: "temperature", SIGNED: True},
+    "ac": {NAME: "battery_power_signed"},  # negative while discharging
+    "ad": {NAME: "output_power"},
+    "ae": {NAME: "ac_output_power_signed"},
+    "b5": {
+        BYTES: {
+            "00": {NAME: "min_soc", TYPE: DeviceHexDataTypes.ui.value},  # SOC reserve
+            "02": {NAME: "max_soc", TYPE: DeviceHexDataTypes.ui.value},
+        }
+    },
+    # Usage mode values of this model: 1 = Custom, 2 = Self-Consumption, 7 = Smart
+    "b8": {NAME: "usage_mode"},
+    "bd": {NAME: "max_load"},
+    "c4": {NAME: "grid_power_signed"},  # negative = export, positive = import
+    "c5": {NAME: "home_demand"},
+    "d4": {NAME: "pv_power_3rd_party"},  # AC coupled / third party PV power
+    "dd": {
+        BYTES: {
+            "00": {NAME: "grid_export_disabled", TYPE: DeviceHexDataTypes.ui.value},
+        }
+    },  # zero export: 1 = export disabled
+    "fe": {NAME: "msg_timestamp"},
+}
+
+_A17E2_0420 = {
+    # Solarbank Max AC system overview, same layout as the Power Dock multisystem message
+    TOPIC: "param_info",
+    "a2": {NAME: "device_sn"},
+    "a3": {NAME: "local_timestamp"},
+    "a4": {NAME: "utc_timestamp"},
+    "a7": {NAME: "battery_soc_total"},
+    "a9": {NAME: "usage_mode"},  # 1 = Custom, 2 = Self-Consumption, 7 = Smart
+    "aa": {NAME: "schedule_power?"},  # power of the custom schedule period in W
+    "ab": {NAME: "grid_power_signed"},
+    "ac": {NAME: "device_output_power_signed_total"},
+    "ae": {NAME: "ac_output_power"},
+    "af": {NAME: "home_demand_total"},
+    "b1": {NAME: "battery_power_signed_total"},
+    "b3": {
+        BYTES: {
+            "00": {NAME: "device_1_sn", TYPE: DeviceHexDataTypes.str.value},
+            "18": {NAME: "device_1_battery_power", TYPE: DeviceHexDataTypes.sfle.value},
+            "22": {NAME: "device_1_soc", TYPE: DeviceHexDataTypes.ui.value},
+        }
+    },
+    "c2": {NAME: "pv_power_3rd_party"},
+}
+
+_A17E2_0422 = {
+    # Settings state, sent on changes
+    "a3": {
+        BYTES: {
+            "00": {
+                NAME: "grid_export_limit",
+                TYPE: DeviceHexDataTypes.var.value,
+                LENGTH: 4,
+            },
+            "04": {NAME: "max_soc", TYPE: DeviceHexDataTypes.ui.value},
+            "05": {NAME: "min_soc", TYPE: DeviceHexDataTypes.ui.value},
+            "07": {NAME: "grid_export_disabled?", TYPE: DeviceHexDataTypes.ui.value},  # 2 = zero export, 0 = export allowed
+            "17": {NAME: "usage_mode", TYPE: DeviceHexDataTypes.ui.value},
+        },
+    },
+}
+
 SOLIXMQTTMAP: Final[dict] = {
     # PPS C300 AC
     "A1722": {
@@ -7200,6 +7273,15 @@ SOLIXMQTTMAP: Final[dict] = {
         "0408": _A17E1_0408,
         # Interval: ~3-5 seconds, but only with realtime trigger
         "040a": _A17E1_040a,
+    },
+    # Solarbank Max AC, read-only sensors only
+    "A17E2": {
+        "0057": CMD_REALTIME_TRIGGER,  # for regular status messages 0405 etc
+        # Interval: ~3-5 seconds, but only with realtime trigger
+        "0405": _A17E2_0405,
+        "0420": _A17E2_0420,
+        # Interval: varies, upon setting changes
+        "0422": _A17E2_0422,
     },
     # AX170 Power dock for home backup systems A17E1
     "AX170": {
