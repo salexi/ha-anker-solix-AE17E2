@@ -1330,6 +1330,20 @@ async def poll_device_details(  # noqa: C901
                                 deviceSn=sn,
                                 fromFile=fromFile,
                             )
+                            # Solarbank Max AC (A17E2) sites: also fetch SOC, grid export, CT and peak shaving settings for site details
+                            if int(api.sites.get(site_id, {}).get("power_site_type", 0)) == 19:
+                                for parm in (
+                                    SolixParmType.SOLARBANK_SOC,
+                                    SolixParmType.SOLARBANK_GRID_EXPORT,
+                                    SolixParmType.SOLARBANK_CT_CONFIG,
+                                    SolixParmType.SOLARBANK_PEAK_SHAVING,
+                                ):
+                                    await api.get_device_parm(
+                                        siteId=site_id,
+                                        paramType=parm.value,
+                                        deviceSn=sn,
+                                        fromFile=fromFile,
+                                    )
                     # Fetch solarbank power specific attributes for each device
                     api._logger.debug(
                         "Getting api %s device specific attributes",

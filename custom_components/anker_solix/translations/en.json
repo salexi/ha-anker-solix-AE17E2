@@ -1377,6 +1377,15 @@
             "v2_ems_mode": {
                 "name": "EMS mode (V2 scene)"
             },
+            "grid_export_limit_setting": {
+                "name": "Grid export limit setting"
+            },
+            "grid_export_switch_setting": {
+                "name": "Grid export switch setting"
+            },
+            "peak_shaving_soc_setting": {
+                "name": "Peak shaving SOC setting"
+            },
             "home_demand_circuit_x": {
                 "name": "Circuit {id}",
                 "state_attributes": {

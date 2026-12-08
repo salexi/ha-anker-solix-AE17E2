@@ -2805,6 +2805,41 @@ DEVICE_SENSORS = [
 
 SITE_SENSORS = [
     AnkerSolixSensorDescription(
+        # read-only setting from device parameters of Solarbank Max AC sites
+        key="grid_export_limit_setting",
+        translation_key="grid_export_limit_setting",
+        json_key="feed_upper_limit",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER,
+        value_fn=lambda d, jk, _: (
+            ((d.get("site_details") or {}).get("parm_28") or {}).get(jk)
+        ),
+        exclude_fn=lambda s, d: "parm_28" not in (d.get("site_details") or {}),
+    ),
+    AnkerSolixSensorDescription(
+        # read-only setting from device parameters of Solarbank Max AC sites
+        key="grid_export_switch_setting",
+        translation_key="grid_export_switch_setting",
+        json_key="feed_switch",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda d, jk, _: (
+            ((d.get("site_details") or {}).get("parm_28") or {}).get(jk)
+        ),
+        exclude_fn=lambda s, d: "parm_28" not in (d.get("site_details") or {}),
+    ),
+    AnkerSolixSensorDescription(
+        # read-only setting from device parameters of Solarbank Max AC sites
+        key="peak_shaving_soc_setting",
+        translation_key="peak_shaving_soc_setting",
+        json_key="peak_shaving_soc",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda d, jk, _: (
+            ((d.get("site_details") or {}).get("parm_30") or {}).get(jk)
+        ),
+        exclude_fn=lambda s, d: "parm_30" not in (d.get("site_details") or {}),
+    ),
+    AnkerSolixSensorDescription(
         # live value from V2 scene info, available for Solarbank Max AC sites
         key="v2_home_load_power",
         translation_key="v2_home_load_power",

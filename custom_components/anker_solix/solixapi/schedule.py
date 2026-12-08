@@ -325,6 +325,15 @@ async def get_device_parm(
                     "schedule": paramData,
                 }
             )
+    elif paramType in [
+        SolixParmType.SOLARBANK_SOC.value,
+        SolixParmType.SOLARBANK_GRID_EXPORT.value,
+        SolixParmType.SOLARBANK_CT_CONFIG.value,
+        SolixParmType.SOLARBANK_PEAK_SHAVING.value,
+    ]:
+        # store read-only settings of Gen 4 / Max AC systems unmodified in site details
+        if paramData:
+            self._update_site(siteId=siteId, details={f"parm_{paramType}": paramData})
     elif paramType == SolixParmType.SOLARBANK_STATION.value:
         # make station updates if parm data is received
         if paramData:
