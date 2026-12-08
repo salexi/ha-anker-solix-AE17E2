@@ -2805,6 +2805,20 @@ DEVICE_SENSORS = [
 
 SITE_SENSORS = [
     AnkerSolixSensorDescription(
+        # zero export state from V2 scene function switches (True = export to grid disabled)
+        key="v2_zero_export",
+        translation_key="v2_zero_export",
+        json_key="zero_net",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda d, jk, _: (
+            None
+            if (val := ((d.get("v2_scene") or {}).get("function_switch") or {}).get(jk))
+            is None
+            else ("on" if val else "off")
+        ),
+        exclude_fn=lambda s, d: not d.get("v2_scene"),
+    ),
+    AnkerSolixSensorDescription(
         # read-only setting from device parameters of Solarbank Max AC sites
         key="grid_export_limit_setting",
         translation_key="grid_export_limit_setting",

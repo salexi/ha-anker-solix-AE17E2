@@ -1377,11 +1377,14 @@
             "v2_ems_mode": {
                 "name": "EMS mode (V2 scene)"
             },
+            "v2_zero_export": {
+                "name": "Zero export (V2 scene)"
+            },
             "grid_export_limit_setting": {
-                "name": "Grid export limit setting"
+                "name": "Grid feed limit (parameter 28)"
             },
             "grid_export_switch_setting": {
-                "name": "Grid export switch setting"
+                "name": "Grid feed limit enabled (parameter 28)"
             },
             "peak_shaving_soc_setting": {
                 "name": "Peak shaving SOC setting"
