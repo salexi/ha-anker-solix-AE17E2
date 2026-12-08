@@ -2805,14 +2805,22 @@ DEVICE_SENSORS = [
 
 SITE_SENSORS = [
     AnkerSolixSensorDescription(
-        # zero export state from V2 scene function switches (True = export to grid disabled)
+        # zero export state from the first solarbank function switches in V2 scene (True = export to grid disabled)
         key="v2_zero_export",
         translation_key="v2_zero_export",
         json_key="zero_net",
         entity_category=EntityCategory.DIAGNOSTIC,
         value_fn=lambda d, jk, _: (
             None
-            if (val := ((d.get("v2_scene") or {}).get("function_switch") or {}).get(jk))
+            if (
+                val := (
+                    (
+                        ((d.get("v2_scene") or {}).get("solarbank_list") or [{}])[0]
+                        or {}
+                    ).get("function_switch")
+                    or {}
+                ).get(jk)
+            )
             is None
             else ("on" if val else "off")
         ),
