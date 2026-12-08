@@ -1882,6 +1882,49 @@ async def poll_device_energy(  # noqa: C901
                 )
                 await api.refresh_pv_forecast(siteId=site_id, fromFile=fromFile)
 
+    # Daily grid energy for Smart Meter Gen 2 (AE1X0), which only supports the daily query type of the device energy endpoint
+    for sn, device in {
+        sn: dev
+        for sn, dev in api.devices.items()
+        if dev.get("device_pn") == "AE1X0"
+        and not ({dev.get("type"), f"{dev.get(type)}_energy"} & exclude)
+    }.items():
+        if fromFile:
+            break
+        api._logger.debug(
+            "Getting api %s meter energy details for device %s",
+            api.apisession.nickname,
+            sn,
+        )
+        energy = device.get("energy_details") or {}
+        time: datetime = datetime.now().astimezone() - timedelta(seconds=300)
+        today = time.strftime("%Y-%m-%d")
+        yesterday = (time - timedelta(days=1)).strftime("%Y-%m-%d")
+        days = [today]
+        if yesterday != (energy.get("last_period") or {}).get("date"):
+            days.insert(0, yesterday)
+        for day in days:
+            resp = await api.device_energy_analysis(
+                deviceSn=sn,
+                rangeType="day",
+                startDay=datetime.fromisoformat(day).astimezone(),
+            )
+            if not resp:
+                continue
+            entry = {
+                "date": day,
+                "import_energy": resp.get("period_import") or "0",
+                "export_energy": resp.get("period_export") or "0",
+            }
+            if day == today:
+                energy["today"] = entry
+                # lifetime totals as reported by the meter
+                energy["lifetime_import"] = resp.get("lifetime_total_import")
+                energy["lifetime_export"] = resp.get("lifetime_total_export")
+            else:
+                energy["last_period"] = entry
+        device["energy_details"] = energy
+
     # Daily device energy for standalone devices supporting the query
     for sn, device in {
         sn: dev
