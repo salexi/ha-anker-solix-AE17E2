@@ -214,6 +214,38 @@ async def poll_sites(  # noqa: C901
                     )
                 # add indicator for valid data introduced for Solarbank 2 to site cache
                 mysite.update({"data_valid": data_valid, "requeries": requeries})
+                # Solarbank Max AC (A17E2) sites: the v1 scene lacks most live values, so add selected V2 scene values to the site cache
+                if siteInfo.get("power_site_type") == 19:
+                    v2 = await api.get_v2_scene_info(myid, fromFile=fromFile)
+                    sb_v2 = v2.get("solarbank_info") or {}
+                    grid_v2 = v2.get("grid_info") or {}
+                    mysite["v2_scene"] = {
+                        k: val
+                        for k, val in {
+                            "home_load_power": v2.get("home_load_power"),
+                            "ems_mode": v2.get("ems_mode"),
+                            "ems_mode_power": v2.get("ems_mode_power"),
+                            "error_code": v2.get("error_code"),
+                            "total_bat_soc": sb_v2.get("total_bat_soc"),
+                            "total_photovoltaic_power": sb_v2.get(
+                                "total_photovoltaic_power"
+                            ),
+                            "third_party_pv_power": sb_v2.get("third_party_pv_power"),
+                            "grid_to_battery_power": sb_v2.get(
+                                "grid_to_battery_power"
+                            ),
+                            "feeder_0w": sb_v2.get("feeder_0w"),
+                            "grid_port_input": sb_v2.get("grid_port_input"),
+                            "grid_port_output": sb_v2.get("grid_port_output"),
+                            "photovoltaic_to_grid_power": grid_v2.get(
+                                "photovoltaic_to_grid_power"
+                            ),
+                            "grid_to_home_power": grid_v2.get("grid_to_home_power"),
+                            "solarbank_list": sb_v2.get("solarbank_list"),
+                            "function_switch": v2.get("function_switch"),
+                        }.items()
+                        if val is not None
+                    }
                 # copy old SB info data timestamp if new is invalid, because can be invalid even if data is valid
                 # It seems the timestamp is cleared after about 60 sec of no new data arrived in the cloud
                 # example       "updated_time": "1970-01-01 00:00:00",
