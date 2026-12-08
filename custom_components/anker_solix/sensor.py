@@ -272,6 +272,13 @@ DEVICE_SENSORS = [
         device_class=SensorDeviceClass.POWER,
         state_class=SensorStateClass.MEASUREMENT,
         suggested_display_precision=0,
+        # Meter CT offsets can report small negative values without PV, clamp negative power to 0
+        value_fn=lambda d, jk, _: (
+            0
+            if str(val := d.get(jk)).lstrip("-").replace(".", "", 1).isdigit()
+            and float(val) < 0
+            else val
+        ),
         mqtt=True,
     ),
     AnkerSolixSensorDescription(
