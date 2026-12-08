@@ -7251,6 +7251,8 @@ SOLIXMQTTMAP: Final[dict] = {
             "b1": {NAME: "current_l3"},
             "b2": {NAME: "grid_export_energy"},  # net energy
             "b3": {NAME: "grid_import_energy"},  # net energy
+            # AC coupled (3rd party) PV measured by the meter: b4 and b7 carry the same PV power in W (b5, b6 = 0), verified against a 2.7 kW system
+            "b4": {NAME: "pv_power_3rd_party"},
         },
         "0428": {
             # Interval: irregular, maybe on status request
