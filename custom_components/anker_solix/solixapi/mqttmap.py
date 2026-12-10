@@ -5248,13 +5248,13 @@ _PP_JSON = {
 
 # Following is the consolidated mapping for all device types and messages
 # Solarbank Max AC (A17E2) messages, decoded from MQTT captures. Read-only sensor mapping, no commands yet.
-# Fields not listed are not yet understood (e.g. energy counters b0-b4, flags cc, versions a7-a9)
+# Fields not listed are not yet understood (e.g. energy counters b0, b3, b4, flags cc, versions a7-a9)
 _A17E2_0405 = {
     # Solarbank Max AC param info
     TOPIC: "param_info",
     "a2": {NAME: "device_sn"},
     "a3": {NAME: "battery_soc"},
-    "a4": {NAME: "battery_status"},  # 0: Standby, 1: Discharging (confirmed at -840 W battery power), charging not captured yet
+    "a4": {NAME: "battery_status"},  # 0: Standby, 1: Discharging, 2: Charging (both confirmed against battery power)
     "a5": {NAME: "temperature", SIGNED: True},
     "ac": {NAME: "battery_power_signed"},  # negative while discharging
     "ad": {NAME: "output_power"},
@@ -5278,7 +5278,9 @@ _A17E2_0405 = {
     },  # zero export: 1 = export disabled
     # Unconfirmed: values around 220 V, probably AC voltage in V
     "d8": {NAME: "ac_voltage?"},
-    # Unconfirmed counters: b2 rose ~0.0154 per minute at ~850 W discharge, so it is probably a cumulative energy in kWh
+    # Cumulative battery energy in kWh: b1 rises only while charging, b2 only while discharging, at the rate of the battery power
+    "b1": {NAME: "charged_energy"},
+    "b2": {NAME: "discharged_energy"},
     "fe": {NAME: "msg_timestamp"},
 }
 

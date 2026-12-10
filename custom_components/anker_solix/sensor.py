@@ -2391,6 +2391,8 @@ DEVICE_SENSORS = [
                 SolixDeviceType.CHARGER.value,
                 SolixDeviceType.POWERPANEL.value,
             ]
+            # Solarbank Max AC reports the PPS codes: 1 = discharging, 2 = charging
+            or d.get("device_pn") == "A17E2"
             else SolixBatteryStatus,
             str(d.get(jk, "")),
         ),
